@@ -23,9 +23,9 @@
 ## 开始前确认两件事
 
 - **Stock Compass Pro 账号或免费试用。** 新账号可以免费试用 Pro，不用绑卡。用 ChatGPT 的话，要先在网站上开通：ChatGPT 的授权页不能开试用。
-- **你用的 AI 应用，所在套餐能添加自定义 MCP 服务器**（也叫自定义连接器）。这是各家自己的规则，会变。按两家帮助中心 2026-10-31 的说法：
-  - **Claude**：所有套餐都可以（Free、Pro、Max、Ultra、Team、Enterprise）。Free 只能加 1 个；Team 和 Enterprise 要组织所有者先添加。（[Claude 帮助中心](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)）
-  - **ChatGPT**：只能在 chatgpt.com 网页版添加，手机 App 不行。Business、Enterprise、Edu 工作区可以（Business 只有管理员和所有者能加）；个人 Pro 账号只能读取，不能修改；其他套餐 OpenAI 没有列出。（[OpenAI 帮助中心](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)）
+- **你用的 AI 应用能连上 Stock Compass。** 哪些套餐可以，是各家自己的规则，会变。按两家帮助中心 2026-12-16 的说法：
+  - **Claude**：添加自定义连接器，所有套餐都可以（Free、Pro、Max、Ultra、Team、Enterprise）。Free 只能加 1 个；Team 和 Enterprise 要组织所有者先添加。（[Claude 帮助中心](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)）
+  - **ChatGPT**：从插件目录安装，网页版、桌面版和手机都能打开目录。能不能安装，要看你的套餐、工作区和地区。（[OpenAI 帮助中心](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)）
   - **Claude Code、Cursor 等 MCP 客户端**：添加远程 MCP 服务器；不支持 OAuth 的用 API 密钥。
 
 ## 让 AI 帮你接入
@@ -42,7 +42,7 @@ AI 会读取[接入指南](https://stock-compass.app/ai/setup.md)，一步步带
 
 | | 作用 | 适用于 |
 | --- | --- | --- |
-| **MCP 连接器** `https://stock-compass.app/api/mcp` | 给 AI 17 个操作你自己记录的工具（8 个读取，9 个修改） | 任何支持远程 MCP 的应用：Claude、ChatGPT、Claude Code、Cursor 等 |
+| **MCP 连接器** `https://stock-compass.app/api/mcp` | 给 AI 20 个操作你自己记录的工具（11 个读取，9 个修改） | 任何支持远程 MCP 的应用：Claude、ChatGPT、Claude Code、Cursor 等 |
 | **Skill** `skills/stock-compass/` | 让 AI 了解 Stock Compass 的全部功能和使用规则：信号、策略和全部指标、回测、交易、手续费、交易日志、执行纪律、仓位、提醒、邮件、套餐、API 密钥和 REST 接口 | 支持 Agent Skills（`SKILL.md`）的应用。其它应用可以把这些文件当普通文档读。 |
 | **Claude 插件** `.claude-plugin/` | 一步装好连接器和 skill | Claude（网页版、桌面版、Cowork）和 Claude Code |
 
@@ -61,7 +61,7 @@ Skill 由 `SKILL.md` 和三份参考文件组成。AI 只在问题需要时才�
 | --- | --- |
 | **Claude**（网页版、桌面版、Cowork） | Customize → Plugins → Add → Add marketplace → `Stock-Compass/stock-compass-plugin`，安装 **Stock Compass**，再在插件的 **Connectors** 标签里点连接。 |
 | **Claude Code** | `claude plugin marketplace add Stock-Compass/stock-compass-plugin`，再 `claude plugin install stock-compass@stock-compass`。在 Claude Code 里先输入 `/reload-plugins`，再用 `/mcp` 登录。 |
-| **ChatGPT** | 先在 [stock-compass.app](https://stock-compass.app/zh/pricing) 开通 Pro 或免费试用（ChatGPT 的授权页不能开试用），再打开 [chatgpt.com/plugins](https://chatgpt.com/plugins) → + → Add custom MCP server，粘贴 `https://stock-compass.app/api/mcp`，认证选 OAuth。 |
+| **ChatGPT** | 先在 [stock-compass.app](https://stock-compass.app/zh/pricing) 开通 Pro 或免费试用（ChatGPT 的授权页不能开试用），再打开[插件目录里的 Stock Compass](https://chatgpt.com/plugins/plugin_asdk_app_6ae5221b35988191ac82c39f567b381a)，或者在 [chatgpt.com/plugins](https://chatgpt.com/plugins) 里搜，点 **Connect**。 |
 | **其它 MCP 客户端** | 把 `https://stock-compass.app/api/mcp` 添加为远程 MCP 服务器（Streamable HTTP）。认证选 OAuth，或者带请求头 `Authorization: Bearer sc_…` 用 API 密钥。它在官方 MCP Registry 里叫 `io.github.Stock-Compass/stock-compass`（[条目](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Stock-Compass/stock-compass)），也在 [Glama](https://glama.ai/mcp/connectors/io.github.Stock-Compass/stock-compass) 上。 |
 | **脚本，或不支持 MCP 的工具** | 用 API 密钥调用 REST 接口 `https://stock-compass.app/api/v1`，见 [api.md](skills/stock-compass/references/api.md)。 |
 

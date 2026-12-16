@@ -19,9 +19,9 @@ What it looks like: [stock-compass.app/en/ai](https://stock-compass.app/en/ai) �
 ## Before you start
 
 - **A Stock Compass Pro account, or the free trial.** New accounts can try Pro free, with no card. With ChatGPT, start it on the site first: ChatGPT's approval page cannot start one.
-- **An AI app whose plan can add a custom MCP server** (also called a custom connector). That is each company's rule, and it changes. As their help pages put it on 2026-10-31:
-  - **Claude**: every plan (Free, Pro, Max, Ultra, Team, Enterprise). Free allows one custom connector; on Team and Enterprise an owner adds it for the organization first. ([Claude help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp))
-  - **ChatGPT**: on chatgpt.com, not the mobile apps. Business, Enterprise and Edu workspaces can (on Business, admins and owners add it). A personal Pro account can read but not make changes. Other plans are not listed. ([OpenAI help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt))
+- **An AI app that can connect to Stock Compass.** Which plans can is each company's rule, and it changes. As their help pages put it on 2026-12-16:
+  - **Claude**: as a custom connector, on every plan (Free, Pro, Max, Ultra, Team, Enterprise). Free allows one; on Team and Enterprise an owner adds it for the organization first. ([Claude help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp))
+  - **ChatGPT**: from its plugin directory, on the web, in the desktop app and on mobile. Whether you can install a plugin depends on your plan, workspace and region. ([OpenAI help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt))
   - **Claude Code, Cursor and other MCP clients**: add a remote MCP server; where OAuth is not supported, use an API key.
 
 ## Let your AI set it up
@@ -55,7 +55,7 @@ The skill is three reference files plus `SKILL.md`. An AI reads a file only when
 | --- | --- |
 | **Claude** (web, desktop app, Cowork) | Customize → Plugins → Add → Add marketplace → `Stock-Compass/stock-compass-plugin`. Install **Stock Compass**, then connect it on the plugin's **Connectors** tab. |
 | **Claude Code** | `claude plugin marketplace add Stock-Compass/stock-compass-plugin`, then `claude plugin install stock-compass@stock-compass`. In Claude Code, `/reload-plugins`, then `/mcp` to sign in. |
-| **ChatGPT** | Start Pro or the free trial on [stock-compass.app](https://stock-compass.app/en/pricing) first: ChatGPT's approval page cannot start one. Then [chatgpt.com/plugins](https://chatgpt.com/plugins) → + → Add custom MCP server. Paste `https://stock-compass.app/api/mcp` and choose OAuth. |
+| **ChatGPT** | Start Pro or the free trial on [stock-compass.app](https://stock-compass.app/en/pricing) first: ChatGPT's approval page cannot start one. Then open [Stock Compass in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5221b35988191ac82c39f567b381a), or search for it at [chatgpt.com/plugins](https://chatgpt.com/plugins), and press **Connect**. |
 | **Any other MCP client** | Add `https://stock-compass.app/api/mcp` as a remote MCP server (Streamable HTTP) with OAuth, or with the header `Authorization: Bearer sc_…` and an API key. It is in the official MCP Registry as `io.github.Stock-Compass/stock-compass` ([listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Stock-Compass/stock-compass)) and on [Glama](https://glama.ai/mcp/connectors/io.github.Stock-Compass/stock-compass). |
 | **Scripts, or tools without MCP** | Use the REST API at `https://stock-compass.app/api/v1` with an API key. See [api.md](skills/stock-compass/references/api.md). |
 
